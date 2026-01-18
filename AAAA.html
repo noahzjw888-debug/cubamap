@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古巴雪茄识别</title>
+  <style>
+    body { font-family: system-ui; padding: 16px; background: #111; color: #fff; }
+    .card { background: #1c1c1c; border-radius: 12px; padding: 16px; margin-top: 12px; }
+    button { width: 100%; padding: 14px; font-size: 16px; border-radius: 10px; border: none; background: #c9a24d; color: #000; }
+    input { margin: 12px 0; color: #fff; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h2>📸 古巴雪茄识别</h2>
+  <input type="file" accept="image/*" capture="environment" id="img" />
+  <button onclick="send()">开始识别</button>
+  <div class="card" id="out">等待识别…</div>
+
+<script>
+  async function send() {
+    const f = document.getElementById('img').files[0];
+    if (!f) {
+      alert('请先拍照');
+      return;
+    }
+    const fd = new FormData();
+    fd.append('image', f);
+    document.getElementById('out').innerText = '识别中…';
+    
+    // Make request to /identify endpoint (your FastAPI backend)
+    const r = await fetch('/identify', { method: 'POST', body: fd });
+    const j = await r.json();
+    
+    // Display JSON response
+    document.getElementById('out').innerText = JSON.stringify(j, null, 2);
+  }
+</script>
+</body>
+</html>
